@@ -1,0 +1,16 @@
+# Utiliser l'image officielle PHP avec FPM
+FROM php:8.1-fpm
+
+# Installer les dépendances nécessaires pour PHP
+RUN apt-get update && apt-get install -y \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd
+
+# Copier le code PHP dans le conteneur
+COPY . /var/www/html/
+
+# Exposer le port 9000 pour PHP-FPM
+EXPOSE 9000

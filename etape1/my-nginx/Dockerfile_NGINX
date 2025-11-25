@@ -1,0 +1,9 @@
+# Utiliser l'image officielle NGINX
+FROM nginx:latest
+
+# Copier les fichiers de configuration NGINX
+COPY ./nginx.conf /etc/nginx/nginx.conf
+COPY ./default.conf /etc/nginx/conf.d/default.conf
+
+# Exposer le port 8080 pour NGINX
+EXPOSE 8080
